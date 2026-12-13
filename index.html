@@ -1,77 +1,54 @@
-<body style="font-family: Arial, sans-serif; margin: 0; color: #111;">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Page Title</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Style the body */
+body {
+  font-family: Arial;
+  margin: 0;
+}
 
-<div style="max-width: 900px; margin: 60px auto; padding: 0 20px;">
+/* Header/Logo Title */
+.header {
+  padding: 60px;
+  text-align: center;
+  background: #1abc9c;
+  color: white;
+  font-size: 30px;
+}
 
-<h1 style="font-size: 2.8rem; margin-bottom: 10px;">Leon Bastien Gullick</h1>
+/* Page Content */
+.content {padding:20px;}
+</style>
+</head>
+<body>
 
+<div class="header">
+  <h1>LeoBastiens.Space</h1>
+  <p>👋Hi, Im Leo</p>
+</div>
+
+<div class="content">
+  <h1>About Me</h1>
+  
 <div style="margin-bottom: 40px;">
-<h2 id="ageCounter" style="margin: 0; font-size: 1.4rem;"></h2>
-<h3 id="lifeLeftCounter" style="margin-top: 5px; font-size: 1.2rem;"></h3>
-</div>
-<p>______________________________________________________________</p>
-<h2 style="margin-bottom:15px;"><u>Projects</u></h2>
-<h3 style="margin-bottom:10px;">Go to Random Project:</h3>
-
-<button onclick="surpriseMe()" style="padding:12px 22px; font-size:1rem; cursor:pointer; margin-bottom:40px;">
-Surprise Me
-</button>
-
-
-
-<h3 style="margin-bottom:10px;"><u>My HTML Projects:</u></h3>
-<h4><alert>Some Of Our Projects with databaces stop working same with ones deployed with one complier</alert>I try to maintain most of them but tic tac toe and world wide whiteboard currently arnt connected to a backend anymore so will not work.
-Some Browsers jsut regect oneapp as well. So maybe try on ur phone or something.</h4>
-<br>
-<h2> My Main Projects!</h2>
-<div style="line-height:2; margin-bottom:40px;">
-<p><a href=https://leaveanote.xyz target=_blank>Leave A note</a></p>
-<p>my first site with my own domain!</p>
-<br>
-<p><a href=socialcreditsocialmedia.vercel.app target=_blank>Social Credit -- Chatroom</a></p>
-<p> MY first Big project! My own social mediia. Took a while xd!
-</p>
+    <h2 id="ageCounter" style="margin: 0; font-size: 1.4rem;"></h2>
+    <h3 id="lifeLeftCounter" style="margin-top: 5px; font-size: 1.2rem;"></h3>
+<p>I play Ice Hockey.</p>
+  <p>Currently doing my GCSES and a fullstack web developer course.</p>
+  <p>I dont really have much to say.</p>
+  <hr>
+  <h2>Some of My Websites</h2>
+  <p><a href=https://leaveanote.xyz target=_blank>Leave A Note </a></p>
+  <p><a href=https://jpasmp.vercel.app/ target=_blank> Minecraft SmP Website</a></p>
+   <p><a href=pilingo.leobastiens.space target=_blank>Pilingo - infinite pi </a></p>
 </div>
 
 
-    
-<div style="line-height:2; margin-bottom:40px;">
-<p><a href=zoebastiengullick.vercel.app target=_blank>My sisters personal site!</a></p>
-<p><a href=https://dollarstocents.oneapp.dev/ target=_blank>Dollars to Cents</a></p>
-<p><a href=https://doodlethisdoodlethat.vercel.app/ target=_blank>Doodle This Doodle That</a></p>
-<p><a href=https://chickenburgergames.vercel.app/ target=_blank>Iggle (Unblocked Games)</a></p>
-<p><a href=https://socialcreditsocialmedia.vercel.app target=_blank>Social Credit Project</a></p>
-<p><a href=https://fpstest.vercel.app/ target=_blank>FPS Test Website</a></p>
-<p><a href=https://leosblackjackcasino.oneapp.dev/ target=_blank>Blackjack Game</a></p>
-<p><a href=https://pilingo.oneapp.dev/ target=_blank>Pilingo</a></p>
-<p><a href=https://2playergaemofpong.oneapp.dev/ target=_blank>2 Player Game of Pong</a></p>
-<p><a href=https://tiktaktoe.oneapp.dev/ target=_blank>Tic Tac Toe</a></p>
-<p><a href=https://tttonline.oneapp.dev/ target=_blank>Tic Tac Toe 2</a></p>
-<p><a href= https://pilingo.oneapp.dev/ target=_blank>Pilingo(infinite PI)</a></p>
-<p><a href=https://worldwidewhiteboard.oneapp.dev/ target=_blank>World Wide Whiteboard</a></p>
-<p><a href=https://jpasmp.vercel.app/ target=_blank> Minecraft SmP Website</a></p>
-<p><a href=leaveanote.xyz target=_blank> Leave A Note</a></p
-</div>
-    
-    
-
-<h3><u>My Python Projects</u></h3>
-
-<a href="https://raw.githubusercontent.com/USERNAME/REPO/main/python/10_hour_code_thingy%20%282%29.zip" download>
-10 hour Card Game Project Download file
-</a>
-<p>It has alot of extra features ike a hack and dev pannel so Ill make a guide someday</p>
-
-<p>_____________________________________________________________________________</p>
-
-<h2>Outside of Coding</h2>
-<p style="margin-bottom:40px;">I play junior ice hockey and ski in sunderland.</p>
-
-<h2>Goals</h2>
-<p>I want to become a software developer or work in cybersecurity.</p>
-<p>Currently completing FreeCodeCamp’s full stack course.</p>
-
-</div>
-
+<!-- the javeascirpt for time left and age idk why i added this its quite depressing to see it go down when i first mad eit it was at like 65 now its at 62-->
 <script>
 const birthDate = new Date("2011-04-02T12:30:00");
 const lifeExpectancyYears = 78.0;
@@ -92,27 +69,7 @@ function updateCounters() {
 }
 
 requestAnimationFrame(updateCounters);
-
-function surpriseMe() {
-    const sites = [
-        "https://dollarstocents.oneapp.dev/",
-        "https://doodlethisdoodlethat.vercel.app/",
-        "https://chickenburgergames.vercel.app/",
-        "https://socialcreditsocialmedia.vercel.app",
-        "https://fpstest.vercel.app/",
-        "https://leosblackjackcasino.oneapp.dev/",
-        "https://iloveimagecompression.oneapp.dev/",
-        "https://pilingo.oneapp.dev/",
-        "https://2playergaemofpong.oneapp.dev/",
-        "https://tiktaktoe.oneapp.dev/",
-        "https://tttonline.oneapp.dev/",
-        "https://votezoe.oneapp.dev/",
-        "https://worldwidewhiteboard.oneapp.dev/"
-    ];
-
-    const randomSite = sites[Math.floor(Math.random() * sites.length)];
-    window.open(randomSite, "_blank");
-}
 </script>
-
+</div>
 </body>
+</html>

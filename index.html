@@ -11,15 +11,28 @@ body {
 }
 
 .header {
-  padding: 60px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(25px, 8vw, 60px) 15px;
   text-align: center;
   background: #1abc9c;
   color: white;
-  font-size: 30px;
+  font-size: clamp(18px, 5vw, 30px);
+  overflow-wrap: break-word;
+}
+
+.header h1 {
+  margin: 0 0 10px;
+  font-size: 1.5em;
+}
+
+.header p {
+  margin: 0;
+  font-size: 0.7em;
 }
 .content {padding:20px;}
 
-/* full-width image buttons */
+
 .game {
   display: block;
   margin-bottom: 16px;

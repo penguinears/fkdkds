@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- if ur reading this what are you doing inside the code-->
 <html lang="en">
 <head>
 <title>My Space</title>
@@ -19,6 +18,26 @@ body {
   font-size: 30px;
 }
 .content {padding:20px;}
+
+/* full-width image buttons */
+.game {
+  display: block;
+  margin-bottom: 16px;
+}
+.game img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border: 3px solid #ddd;
+  border-radius: 12px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.game:hover img {
+  transform: scale(1.02);
+  border-color: #1abc9c;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
 </style>
 </head>
 <body>
@@ -29,25 +48,17 @@ body {
 </div>
 
 <div class="content">
-  <h1>About Me</h1>
-  
-<div style="margin-bottom: 40px;">
+  <div style="margin-bottom: 40px;">
     <h2 id="ageCounter" style="margin: 0; font-size: 1.4rem;"></h2>
     <h3 id="lifeLeftCounter" style="margin-top: 5px; font-size: 1.2rem;"></h3>
-<p>I play Ice Hockey.</p>
-  <p>Currently doing my GCSES and a fullstack web developer course.</p>
-  <p>I dont really have much to say.</p>
-  <hr>
-  <h2>Some of My Websites</h2>
-  <p><a href=https://theladder.leobastiens.space/ target=_blank>The Ladder</a > Infinite ladder generation<p>
-  <p><a href=https://leaveanote.xyz target=_blank>Leave A Note </a> A site where anyone can leave a note on the world wide web!</p>
-  <p><a href=https://jpasmp.vercel.app/ target=_blank> Minecraft SmP Website</a> For an old minecraft server of mine</p>
-   <p><a href=https://pilingo.leobastiens.space/ target=_blank>Pilingo</a>-infinite PI generator</p>
-  <p><a href=https://thepin.leobastiens.space target-_blank>Guess My Phone pin!</a> IDK how safe this is</p>
+  </div>
+
+  <a class="game" href="https://leaveanote.xyz"><img src="images/note.png" alt=""></a>
+  <a class="game" href="https://theladder.leobastiens.space/"><img src="images/theladder.png" alt=""></a>
+  <a class="game" href="https://phonepin.leobastiens.space"><img src="images/phone.png" alt=""></a>
+  <a class="game" href="https://pilingo.leobastiens.space/"><img src="images/pi.png" alt=""></a>
 </div>
 
-
-<!-- the javeascirpt for time left and age idk why i added this its quite depressing to see it go down when i first mad eit it was at like 65 now its at 62-->
 <script>
 const birthDate = new Date("2011-04-02T12:30:00");
 const lifeExpectancyYears = 78.0;
@@ -69,6 +80,6 @@ function updateCounters() {
 
 requestAnimationFrame(updateCounters);
 </script>
-</div>
+
 </body>
 </html>

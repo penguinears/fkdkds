@@ -1,116 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>My Space</title>
 <meta charset="UTF-8">
-<meta name="google-adsense-account" content="ca-pub-7205743471698816">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeoBastiens.Space | Leo's fun websites and browser games</title>
+<meta name="description" content="Leo's corner of the internet: free browser games, weird websites, quizzes and blogs. Leave a note, edit a shared website, or hit the random site button.">
+<meta name="google-adsense-account" content="ca-pub-7205743471698816">
 <style>
-body {
-  font-family: Arial;
-  margin: 0;
-}
-.header {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 60px 20px;
-  text-align: center;
-  background: #1abc9c;
-  color: white;
-  font-size: 30px;
-}
-
-.header h1 {
-  font-size: clamp(36px, 8vw, 60px);
-  margin: 0 0 15px;
-  overflow-wrap: anywhere;
-}
-
-.header p {
-  font-size: 25px;
-  margin: 0;
-}
-}
-.content {padding:20px;}
-
-
-.game {
-  display: block;
-  margin-bottom: 16px;
-}
-.game img {
-  display: block;
-  width: 100%;
-  height: auto;
-  box-sizing: border-box;
-  border: 3px solid #ddd;
-  border-radius: 12px;
-  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-}
-.game:hover img {
-  transform: scale(1.02);
-  border-color: #1abc9c;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-}
+body { font-family: Arial; margin: 0; }
+.header { padding: 60px 20px; text-align: center; background: #1abc9c; color: white; }
+.content { max-width: 600px; margin: auto; padding: 20px; }
+.game img { display: block; width: 100%; margin-bottom: 16px; border-radius: 12px; }
+button { font-size: 20px; padding: 12px 24px; background: #1abc9c; color: white; border: 0; border-radius: 12px; cursor: pointer; }
 </style>
 </head>
 <body>
 
-<div class="header">
+<header class="header">
   <h1>LeoBastiens.Space</h1>
-  <p>👋Hi, Im Leo</p>
-</div>
-<br>
+  <p>👋Hi, I'm Leo</p>
+</header>
 
-<div class="content">
-  <div style="margin-bottom: 40px;">
-    <h2 id="ageCounter" style="margin: 0; font-size: 1.4rem;"></h2>
-    <h3 id="lifeLeftCounter" style="margin-top: 5px; font-size: 1.2rem;"></h3>
-    <br>
-    <p>scroll down to see  my sites in obnoxiously large banners</p>
-  </div>
- <a class="game" href="https://theladder.leobastiens.space/"><img src="images/ladder.png" alt="how far down will u reach"></a>
-  <a class="game" href="https://leaveanote.xyz"><img src="images/note.png" alt="leave a note on the www"></a>
-  <a class="game" href="https://youmakethesite.leobastiens.space/"><img src="images/7.png" alt=""></a>
-  <a class="game" href="https://balls.leobastiens.space"><img src="images/2_20261219_080548_0001.png" alt="balls"></a>
-  <a class="game" href="https://phonepin.leobastiens.space"><img src="images/phone.png" alt="many ahve tried all have failed"></a>
-  <a class="game" href="https://pilingo.leobastiens.space/"><img src="images/pi.png" alt="i baked u a pi"></a>
-  <a class="game" href="https://bread.leobastiens.space/"><img src="images/5.png" alt="bread quiz"></a>
-  <a class="game" href="https://donothing.leobastiens.space/"><img src="images/6.png" alt="nothing to see here"></a>
-  <a class="game" href="https://cargaem.leobastiens.space/"> <img src="images/tap car move car.png" alt="car"></a>
-  
+<main class="content">
+  <button type="button" id="randomSite">Random site</button>
+    <p>scroll down to see my sites in obnoxiously large banners</p>
+
+      <a class="game" href="https://theladder.leobastiens.space/"><img src="images/ladder.png" alt="how far down will u reach"></a>
+    <a class="game" href="https://leaveanote.xyz"><img src="images/note.png" alt="leave a note on the www"></a>
+    <a class="game" href="https://youmakethesite.leobastiens.space/"><img src="images/7.png" alt="you make the site"></a>
+    <a class="game" href="https://balls.leobastiens.space"><img src="images/2_20261219_080548_0001.png" alt="balls"></a>
+    <a class="game" href="https://phonepin.leobastiens.space"><img src="images/phone.png" alt="many have tried, all have failed"></a>
+    <a class="game" href="https://pilingo.leobastiens.space/"><img src="images/pi.png" alt="i baked u a pi"></a>
+    <a class="game" href="https://bread.leobastiens.space/"><img src="images/5.png" alt="bread quiz"></a>
+    <a class="game" href="https://donothing.leobastiens.space/"><img src="images/6.png" alt="nothing to see here"></a>
+    <a class="game" href="https://cargaem.leobastiens.space/"><img src="images/tap%20car%20move%20car.png" alt="tap car move car"></a>
+
   <p>more coming soon...</p>
-</div>
-<br>
-<h2>My Blogs</h2>
-<hr>
+
+  <h2>My Blogs</h2>
+  <hr>
   <h3>Adding ads to this site</h3>
   <a href="adsense.html">Read more...</a>
-<hr>
   <hr>
-  <h3>What I think are the Coolest Nichest websites om the internet</h3>
+  <h3>What I think are the coolest, nichest websites on the internet</h3>
   <a href="websites.html">Read more...</a>
-<hr>
+  <hr>
+</main>
+
 <script>
-const birthDate = new Date("2011-04-02T12:30:00");
-const lifeExpectancyYears = 78.0;
-
-function updateCounters() {
-    const now = new Date();
-    const ageMs = now - birthDate;
-    const years = ageMs / (1000 * 60 * 60 * 24 * 365.2425);
-    const yearsLeft = lifeExpectancyYears - years;
-
-    document.getElementById("ageCounter").textContent =
-        "Age: " + years.toFixed(12) + " years";
-
-    document.getElementById("lifeLeftCounter").textContent =
-        "Estimated years left: " + yearsLeft.toFixed(12);
-
-    requestAnimationFrame(updateCounters);
-}
-
-requestAnimationFrame(updateCounters);
+document.getElementById("randomSite").onclick = function () {
+  const sites = document.querySelectorAll(".game");
+  location.href = sites[Math.floor(Math.random() * sites.length)].href;
+};
 </script>
 
 </body>

@@ -49,6 +49,103 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; color: white;
   <a href="websites.html">Read more...</a>
   <hr>
 </main>
+<!--new christmas css and script for fallimg snow remove this bit of code wehn christmas over-->
+  <style>
+
+.snow {
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 6px;
+
+  height: 6px;
+
+  background: #ddd;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+}
+
+</style>
+
+<script>
+
+let mouseX = window.innerWidth / 2;
+
+const balls = [];
+
+document.addEventListener("pointermove", e => {
+
+  mouseX = e.clientX;
+
+}, { passive: true });
+
+document.addEventListener("pointerdown", e => {
+
+  mouseX = e.clientX;
+
+}, { passive: true });
+
+for (let i = 0; i < 35; i++) {
+
+  const ball = document.createElement("div");
+
+  ball.className = "snow";
+
+  document.body.appendChild(ball);
+
+  balls.push({
+
+    element: ball,
+
+    x: Math.random() * window.innerWidth,
+
+    y: Math.random() * window.innerHeight,
+
+    speed: 1 + Math.random() * 2
+
+  });
+
+}
+
+function animate() {
+
+  for (const ball of balls) {
+
+    ball.y += ball.speed;
+
+    ball.x += (mouseX - ball.x) * 0.0003;
+
+    if (ball.y > window.innerHeight) {
+
+      ball.y = -10;
+
+      ball.x = Math.random() * window.innerWidth;
+
+    }
+
+    ball.element.style.transform =
+
+      `translate(${ball.x}px, ${ball.y}px)`;
+
+  }
+
+  requestAnimationFrame(animate);
+
+}
+
+animate();
+
+</script>
+<!--end of christmas code-->
 
 <script>
 document.getElementById("randomSite").onclick = function () {

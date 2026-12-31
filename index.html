@@ -1,3 +1,5 @@
+<!-- this is my personal site you cna bace your site off it i dont mind but its not advanced at all-->
+<!-- laast update is the new animated banner! I want to make this the best site possible so ill add a bunch of little things you know the scaling system sucks for it though it will be super sqaushed on big screens an dim aware about it and idk rn-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +14,23 @@ body { font-family: Arial; margin: 0; }
 .header img { display: block; width: 100%; height: auto; max-height: 500px;}
 .content { max-width: 600px; margin: auto; padding: 20px; }
 .game img { display: block; width: 100%; margin-bottom: 16px; border: 2px solid black;}
-button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px solid black; cursor: pointer; }
+/* fancy new button obs*/
+  button {
+    font-size: 18px;
+    padding: 12px 26px;
+    background: #111;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255,255,255,0.15);
+}
+
+button:hover {
+    box-shadow: 0 0 18px rgba(255,255,255,0.5);
+    border-color: white;
+}
 </style>
 </head>
 <body>
@@ -26,7 +44,7 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px s
 <main class="content">
   <button type="button" id="randomSite">Random site</button>
     <p>scroll down to see my sites in obnoxiously large banners</p>
-
+<!-- theese r all the sites-->
   <a class="game" href="https://theladder.leobastiens.space/"><img src="images/ladder.png" alt="how far down will u reach"></a>
   <a class="game" href="https://leaveanote.xyz"><img src="images/note.png" alt="leave a note on the www"></a>
 <a class="game" href="https://youmakethesite.leobastiens.space/"><img src="images/7.png" alt="you make the site"></a>
@@ -40,7 +58,7 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px s
 
 
   <p>more coming soon...</p>
-
+  <!-- im super lazy so i make my blogs like dis according to my compiter science teacher the laziest oder is the best coder -->
   <h2>My Blogs</h2>
   <hr>
   <h3>Adding ads to this site</h3>
@@ -51,10 +69,7 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px s
   <hr>
 </main>
 
-<!--new christmas css and script for fallimg snow remove this bit of code wehn christmas over-->
-<script> let mouseX = window.innerWidth / 2; const balls = []; document.addEventListener("pointermove", e => { mouseX = e.clientX; }, { passive: true }); document.addEventListener("pointerdown", e => { mouseX = e.clientX; }, { passive: true }); for (let i = 0; i < 35; i++) { const ball = document.createElement("div"); ball.className = "snow"; document.body.appendChild(ball); balls.push({ element: ball, x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, speed: 1 + Math.random() * 2 }); } function animate() { for (const ball of balls) { ball.y += ball.speed; ball.x += (mouseX - ball.x) * 0.0003; if (ball.y > window.innerHeight) { ball.y = -10; ball.x = Math.random() * window.innerWidth; } ball.element.style.left = ball.x + "px"; ball.element.style.top = ball.y + "px"; } requestAnimationFrame(animate); } animate(); </script>
-<!--end of christmas code-->
-
+<!-- for random site-->
 <script>
 document.getElementById("randomSite").onclick = function () {
   const sites = document.querySelectorAll(".game");

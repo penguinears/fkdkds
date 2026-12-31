@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1><u>This site reads your mind</u></h1>
+<p>This is a old site of mine form when I was first learning to code I thought Id add</p>
+<br>
+
+<p>Think of any film and we will tell you how it ends:</p>
+<button onclick="filmAnswer()">I got a film in my mind</button>
+<p id="filmOutput"></p>
+<hr>
+<p>picture any place you'd want to go and our top of the line ai will tell you where you are picturing it :</p>
+<button onclick="placeAnswer()">I'm thinking of somewhere</button>
+<p id="placeOutput"></p>
+<hr>
+<p>think of any number and we wil lguess what number comes next :</p>
+<button onclick="numberAnswer()">I'm thinking of a number</button>
+<p id="numberOutput"></p>
+<hr>
+<p>think of any book and our site will mind read you and tell you how it ends</p>
+<button onclick="bookAnswer()">Ive got  abook in my head</button>
+<p id="bookOutput"></p>
+<br>
+<a href="https://leobastiens.space">More of my sites</a>
+<script>
+function filmAnswer() {
+    document.getElementById("filmOutput").textContent = "Your film ends with Credits";
+}
+function placeAnswer() {
+    document.getElementById("placeOutput").textContent = "In your head";
+}
+function numberAnswer() {
+    document.getElementById("numberOutput").textContent = "your number +1";
+}
+function bookAnswer() {
+    document.getElementById("bookOutput").textContent = "by reaching the last page";
+}
+</script>
+</body>
+</html>

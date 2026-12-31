@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Excuse Generator</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    #joke {
+      font-size: 1.2em;
+      margin-top: 20px;
+    }
+    img {
+      width: 100%;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: white;
+      border: 2px solid black;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Random Excuse Generator</h1>
+  <p>The perfect exscuse for any event</p>
+  <br>
+ 
+  <p id="joke">Loading ...</p>
+
+  <button onclick="showJoke()">
+    <i class="fa-solid fa-rotate-right"></i> Reload New Excuse
+  </button>
+
+  <script>
+
+    const jokes = [
+      "My dog ate my homework.",
+      "I thought the deadline was tomorrow.",
+      "My alarm wasnt working.",
+      "Daylight savings.",
+      "It probably would of been ebtter if you did it so i thought id let you do it.",
+      "My WIFI stopped working.",
+      "leapyears you know mess up the clander",
+      "my calander on my phone went to 2036 so it tohught it was 1902",
+      "Dog ate it",
+      "Cat ate it",
+      "I got a presidental pardon.",
+      "I forgot what day it was.",
+      "I had to update my computer drivers.",
+      "I was just about to do it.",
+      "I couldn't find my shoes.",
+      "My little bro deleted it.",
+      "I left it at home.",
+      "I was busy at the libary",
+      "I was busy stopping a bank robbery then i got caught up getting a cat out of a tree then I  litterpicked",
+      "I thought someone else was doing it.",
+      "My calander was full.",
+      "I got distracted by your good looks",
+      "I was to busy thinking of you",
+      "My phone died.",
+      "I got distracted by something.",
+      "I didn't realise you meant today.",
+      "im going through tough times rn.",
+      "The printer wasn't working you know how it is.",
+      "I was stuck in traffic.",
+      "I couldn't find a pen.",
+      "I thought I had already done it.",
+      "My internet was being slow.",
+      "I had to help someone with something else My bad..",
+      "I was waiting for inspiration.",
+      "I fell asleep by mistake.",
+      "You didnt remind me.",
+      "I havent came up with an excuse Im sorry I messed up .",
+      "I didn't want to rush it.",
+      "I was testing if anyone would notice. Well done you did!",
+      "My dog looked upset and I had to comfort it.",
+      "I was doomscrolling.",
+      "I was busy doing nothing.",
+      "I was busy watching kai cenant live i forgot to"
+    ];
+
+    function showJoke() {
+      const randomIndex = Math.floor(Math.random() * jokes.length);
+      document.getElementById("joke").textContent = jokes[randomIndex];
+    }
+
+    window.onload = showJoke;
+  </script>
+</body>
+</html>

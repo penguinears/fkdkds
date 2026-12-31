@@ -8,7 +8,8 @@
 <meta name="google-adsense-account" content="ca-pub-7205743471698816">
 <style>
 body { font-family: Arial; margin: 0; }
-.header { padding: 60px 20px; text-align: center; background: #1abc9c; color: white; border: 2px solid black; }
+.header { width: 100%; border: 2px solid black; box-sizing: border-box; }
+.header img { display: block; width: 100%; height: auto; }
 .content { max-width: 600px; margin: auto; padding: 20px; }
 .game img { display: block; width: 100%; margin-bottom: 16px; border: 2px solid black;}
 button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px solid black; cursor: pointer; }
@@ -17,13 +18,10 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px s
 <body>
 
 <header class="header">
-  <img src="Leobastiens.space.gif" alt="LeoBastiens.Space" style="width: 100%; max-width: 600px;">
-  <h1>LeoBastiens.Space</h1>
-  <p>👋Hi, I'm Leo</p>
+  <img src="Leobastiens.space.gif" alt="LeoBastiens.Space">
 </header>
-  <h2 style="color: red; text-align: center;">Happy New Year</h2>
 
-
+<h2 style="color: red; text-align: center;">Happy New Year</h2>
 
 <main class="content">
   <button type="button" id="randomSite">Random site</button>
@@ -51,6 +49,7 @@ button { font-size: 20px; padding: 12px 24px; background: #1abc9c; border: 2px s
   <a href="websites.html">Read more...</a>
   <hr>
 </main>
+
 <!--new christmas css and script for fallimg snow remove this bit of code wehn christmas over-->
 <script> let mouseX = window.innerWidth / 2; const balls = []; document.addEventListener("pointermove", e => { mouseX = e.clientX; }, { passive: true }); document.addEventListener("pointerdown", e => { mouseX = e.clientX; }, { passive: true }); for (let i = 0; i < 35; i++) { const ball = document.createElement("div"); ball.className = "snow"; document.body.appendChild(ball); balls.push({ element: ball, x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, speed: 1 + Math.random() * 2 }); } function animate() { for (const ball of balls) { ball.y += ball.speed; ball.x += (mouseX - ball.x) * 0.0003; if (ball.y > window.innerHeight) { ball.y = -10; ball.x = Math.random() * window.innerWidth; } ball.element.style.left = ball.x + "px"; ball.element.style.top = ball.y + "px"; } requestAnimationFrame(animate); } animate(); </script>
 <!--end of christmas code-->

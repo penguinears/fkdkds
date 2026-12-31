@@ -3,9 +3,7 @@
 <html>
 <head>
   <title>Random Excuse Generator</title>
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -33,16 +31,12 @@
   <h1>Random Excuse Generator</h1>
   <p>The perfect exscuse for any event</p>
   <br>
- 
   <p id="joke">Loading ...</p>
-
   <button onclick="showJoke()">
     <i class="fa-solid fa-rotate-right"></i> Reload New Excuse
   </button>
-
   <script>
-
-    const jokes = [
+const jokes = [
       "My dog ate my homework.",
       "I thought the deadline was tomorrow.",
       "My alarm wasnt working.",
@@ -87,7 +81,6 @@
       "I was busy doing nothing.",
       "I was busy watching kai cenant live i forgot to"
     ];
-
     function showJoke() {
       const randomIndex = Math.floor(Math.random() * jokes.length);
       document.getElementById("joke").textContent = jokes[randomIndex];

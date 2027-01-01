@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Button</title>
+<style>
+body {
+  background: white;
+  color: black;
+  font-family: Arial;
+  text-align: center;
+}
+button {
+  width: 200px;
+  height: 200px;
+  margin: 20px;
+  border-radius: 50%;
+  border: 15px solid silver;
+  background: radial-gradient(circle at 35% 30%, pink, red 30%, darkred);
+  box-shadow: 0 10px 15px gray;
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 6px gray;
+}
+</style>
+</head>
+<body>
+
+<h2>Seconds since last pressed: <span id="since">0</span></h2>
+<button id="btn"></button>
+<h2>Longest time unpressed: <span id="longest">0</span> seconds</h2>
+<a href="https://leobastiens.space">leobastiens.space</a>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+// firebace stuff for realtime databace
+const app = initializeApp({
+  databaseURL: "https://firebace3-default-rtdb.firebaseio.com"
+});
+const db = getDatabase(app);
+let lastPressed = 0;
+let longest = 0;
+let clockFix = 0; // for computers with wrong timw
+
+onValue(ref(db, ".info/serverTimeOffset"), function (snapshot) {
+  clockFix = snapshot.val();
+});
+// every time pressed runs dis
+onValue(ref(db, "button"), function (snapshot) {
+  if (snapshot.exists()) {
+    lastPressed = snapshot.val().lastPressed;
+    longest = snapshot.val().longest;
+  }
+});
+// since last press
+function timeSince() {
+  if (lastPressed == 0) {
+    return 0;
+  }
+  return Math.max(0, Date.now() + clockFix - lastPressed);
+}
+// update the text
+setInterval(function () {
+  document.getElementById("since").textContent = Math.floor(timeSince() / 1000);
+  document.getElementById("longest").textContent = Math.floor(Math.max(timeSince(), longest) / 1000);
+}, 200);
+// save it
+document.getElementById("btn").onclick = function () {
+  set(ref(db, "button"), {
+    lastPressed: serverTimestamp(),
+    longest: Math.max(longest, Math.round(timeSince()))
+  });
+};
+</script>
+
+</body>
+</html>

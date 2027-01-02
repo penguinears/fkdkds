@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Button</title>
+<title>The Button of death and doom</title>
 <style>
 body {
   background: white;
@@ -33,7 +33,7 @@ button:active {
 <h2>Seconds since last pressed: <span id="since">0</span></h2>
 <button id="btn"><img src="https://i.pinimg.com/originals/b0/95/6c/b0956c37ca2325a5fa806fea1b8a9d47.png" alt="Press" referrerpolicy="no-referrer"></button>
 <h2>Longest time unpressed: <span id="longest">0</span> seconds</h2>
-<a href="https://leobastiens.space">leobastiens.space</a>
+<p>press <a href="https://leobastiens.space">right here</a> for more sites by me</p>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -52,8 +52,7 @@ let clockFix = 0; // fixes computers with the wrong time
 onValue(ref(db, ".info/serverTimeOffset"), function (snapshot) {
   clockFix = snapshot.val();
 });
-
-// runs every time someone presses the button
+//every time some guy presses button like an IDIOT 
 onValue(ref(db, "button"), function (snapshot) {
   if (snapshot.exists()) {
     lastPressed = snapshot.val().lastPressed;

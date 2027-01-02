@@ -31,9 +31,12 @@ button { font: inherit; padding: 10px 22px; background: #0a0a0a; color: #fff; bo
 button:hover, button:focus-visible { border-color: #fff; }
 .blogs { max-width: 600px; margin: auto; padding: 40px 20px 60px; font-family: Arial; }
 .blogs hr { border: 0; border-top: 1px solid #1f1f1f; margin: 20px 0; }
+#canv { position: absolute; top: 0; left: 0; width: 100%; height: 700px; z-index: -1; opacity: .25; pointer-events: none; -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
 </style>
 </head>
 <body>
+
+<canvas id="canv" aria-hidden="true"></canvas>
 
 <header>
   <h1>leobastiens.space</h1>
@@ -81,30 +84,37 @@ button:hover, button:focus-visible { border-color: #fff; }
 // for the 3d wheel ripped out of someone elses project and adapted to fit mine
 const stage = document.getElementById("stage"), ring = document.getElementById("ring");
 const cards = [...ring.children], label = document.getElementById("name");
-const N = cards.length, STEP = 360 / N;
-const TILT = 14, P = 1400;
+const total = cards.length, gap = 360 / total;
+const tilt = 14, view = 1400;
 let lift = 0, angle = 0, target = 0, radius = 0, startX = null, startAngle = 0, dragged = false;
 
 function layout() {
-  radius = ring.offsetWidth / 2 / Math.tan(Math.PI / N) + 24;
-  const drop = radius * Math.sin(TILT * Math.PI / 180), depth = radius * Math.cos(TILT * Math.PI / 180);
-  const frontScale = P / (P + radius - depth), backScale = P / (P + radius + depth);
+  radius = ring.offsetWidth / 2 / Math.tan(Math.PI / total) + 24;
+  const drop = radius * Math.sin(tilt * Math.PI / 180), depth = radius * Math.cos(tilt * Math.PI / 180);
+  const frontScale = view / (view + radius - depth), backScale = view / (view + radius + depth);
   const half = ring.offsetHeight / 2;
   const top = -(drop + half) * backScale, bottom = (drop + half) * frontScale;
   lift = -(top + bottom) / 2;
   stage.style.height = bottom - top + 40 + "px";
 }
-const snap = () => target = Math.round(target / STEP) * STEP;
-const frontIndex = () => ((Math.round(-angle / STEP) % N) + N) % N;
+function snap() {
+  target = Math.round(target / gap) * gap;
+}
+
+function frontIndex() {
+  let i = Math.round(-angle / gap) % total;
+  if (i < 0) i = i + total;
+  return i;
+}
 
 function spinLoop() {
   angle += (target - angle) * 0.07;
-  ring.style.transform = `translateY(${lift}px) translateZ(${-radius}px) rotateX(${-TILT}deg) rotateY(${angle}deg)`;
+  ring.style.transform = `translateY(${lift}px) translateZ(${-radius}px) rotateX(${-tilt}deg) rotateY(${angle}deg)`;
   const f = frontIndex();
   cards.forEach((c, i) => {
     c.classList.toggle("front", i === f);
-    const facing = Math.cos((i * STEP + angle) * Math.PI / 180);
-    c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)` + (facing < 0 ? " rotateY(180deg)" : "");
+    const facing = Math.cos((i * gap + angle) * Math.PI / 180);
+    c.style.transform = `rotateY(${i * gap}deg) translateZ(${radius}px)` + (facing < 0 ? " rotateY(180deg)" : "");
     c.style.filter = `brightness(${0.65 + 0.35 * facing})`;
   });
   if (label.textContent !== cards[f].dataset.name) label.textContent = cards[f].dataset.name;
@@ -118,7 +128,12 @@ window.addEventListener("pointermove", e => {
   if (Math.abs(dx) > 6) dragged = true;
   if (dragged) target = startAngle + dx * 0.25;
 });
-function release() { if (startX !== null) { startX = null; snap(); } }
+function release() {
+  if (startX !== null) {
+    startX = null;
+    snap();
+  }
+}
 window.addEventListener("pointerup", release);
 window.addEventListener("pointercancel", release);
 
@@ -126,7 +141,7 @@ cards.forEach((c, i) => c.addEventListener("click", e => {
   if (dragged) return e.preventDefault();
   if (i !== frontIndex()) {
     e.preventDefault();
-    const diff = ((-i * STEP - target) % 360 + 540) % 360 - 180;
+    const diff = ((-i * gap - target) % 360 + 540) % 360 - 180;
     target += diff;
   }
 }));
@@ -136,7 +151,12 @@ stage.addEventListener("click", e => {
   const card = cards[frontIndex()], r = card.getBoundingClientRect();
   if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) location.href = card.href;
 });
-document.getElementById("spin").onclick = () => { snap(); target -= (N * 2 + Math.floor(Math.random() * N)) * STEP; };
+document.getElementById("spin").onclick = function () {
+  snap();
+  let extra = Math.floor(Math.random() * total);
+  target = target - (total * 2 + extra) * gap;
+};
+
 stage.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target === stage) location.href = cards[frontIndex()].href;
 });
@@ -148,20 +168,20 @@ spinLoop();
 const TEXT = "leobastiens.space";
 const canvas = document.getElementById("title");
 const ctx = canvas.getContext("2d");
-const off = document.createElement("canvas");
+const hidden = document.createElement("canvas");
 const mouse = { x: -9999, y: -9999 };
-let dots = [], W = 0, H = 0, S = 2, dpr = 1;
+let bits = [], W = 0, H = 0, bitSize = 2, dpr = 1;
 const SIZE = 2;
 
 function build() {
   dpr = window.devicePixelRatio || 1;
   W = canvas.clientWidth;
   H = canvas.clientHeight;
-  canvas.width = off.width = Math.round(W * dpr);
-  canvas.height = off.height = Math.round(H * dpr);
-  S = Math.max(1, Math.round(SIZE * dpr));
+  canvas.width = hidden.width = Math.round(W * dpr);
+  canvas.height = hidden.height = Math.round(H * dpr);
+  bitSize = Math.max(1, Math.round(SIZE * dpr));
 
-  const o = off.getContext("2d", { willReadFrequently: true });
+  const o = hidden.getContext("2d", { willReadFrequently: true });
   o.font = "700 100px Geist, Arial";
   const size = Math.min(130, 92 * W / o.measureText(TEXT).width);
   o.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -171,27 +191,27 @@ function build() {
   o.fillStyle = "#fff";
   o.fillText(TEXT, W / 2, H / 2);
 
-  const data = o.getImageData(0, 0, off.width, off.height).data;
-  dots = [];
-  for (let sy = 0; sy < off.height; sy += S)
-    for (let sx = 0; sx < off.width; sx += S) {
+  const data = o.getImageData(0, 0, hidden.width, hidden.height).data;
+  bits = [];
+  for (let sy = 0; sy < hidden.height; sy += bitSize)
+    for (let sx = 0; sx < hidden.width; sx += bitSize) {
       let filled = false;
-      for (let y = sy; y < sy + S && y < off.height && !filled; y++)
-        for (let x = sx; x < sx + S && x < off.width; x++)
-          if (data[(y * off.width + x) * 4 + 3] > 0) { filled = true; break; }
+      for (let y = sy; y < sy + bitSize && y < hidden.height && !filled; y++)
+        for (let x = sx; x < sx + bitSize && x < hidden.width; x++)
+          if (data[(y * hidden.width + x) * 4 + 3] > 0) { filled = true; break; }
       if (filled) {
         const hx = sx / dpr, hy = sy / dpr;
-        dots.push({ sx, sy, hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
+        bits.push({ sx, sy, hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
       }
     }
 }
 
 function frame() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(off, 0, 0);
+  ctx.drawImage(hidden, 0, 0);
 
   const loose = [];
-  for (const d of dots) {
+  for (const d of bits) {
     const dx = d.x - mouse.x, dy = d.y - mouse.y;
     const dist = Math.hypot(dx, dy);
     if (dist < 60 && dist > 0) {
@@ -206,9 +226,9 @@ function frame() {
     if (Math.abs(d.x - d.hx) > 0.7 || Math.abs(d.y - d.hy) > 0.7) loose.push(d);
   }
   //this bit was remade and edited by me to make it more clean
-  for (const d of loose) ctx.clearRect(d.sx, d.sy, S, S);
+  for (const d of loose) ctx.clearRect(d.sx, d.sy, bitSize, bitSize);
   for (const d of loose)
-    ctx.drawImage(off, d.sx, d.sy, S, S, Math.round(d.x * dpr), Math.round(d.y * dpr), S, S);
+    ctx.drawImage(hidden, d.sx, d.sy, bitSize, bitSize, Math.round(d.x * dpr), Math.round(d.y * dpr), bitSize, bitSize);
   requestAnimationFrame(frame);
 }
 
@@ -217,7 +237,10 @@ function move(e) {
   mouse.x = e.clientX - r.left;
   mouse.y = e.clientY - r.top;
 }
-function away() { mouse.x = mouse.y = -9999; }
+function away() {
+  mouse.x = -9999;
+  mouse.y = -9999;
+}
 
 canvas.addEventListener("pointermove", move);
 canvas.addEventListener("pointerdown", move);
@@ -227,6 +250,36 @@ canvas.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") away(
 window.addEventListener("resize", () => { if (canvas.clientWidth !== W) build(); });
 
 document.fonts.load("700 100px Geist").catch(() => {}).then(() => { build(); frame(); });
+</script>
+<script>
+const rain = document.getElementById('canv');
+const rainCtx = rain.getContext('2d');
+
+const w = rain.width = document.body.offsetWidth;
+const h = rain.height = 700;
+const cols = Math.floor(w / 20) + 1;
+const ypos = Array(cols).fill(0);
+
+rainCtx.fillStyle = '#000';
+rainCtx.fillRect(0, 0, w, h);
+
+function matrix () {
+  rainCtx.fillStyle = '#0001';
+  rainCtx.fillRect(0, 0, w, h);
+
+  rainCtx.fillStyle = '#0f0';
+  rainCtx.font = '15pt monospace';
+
+  ypos.forEach((y, ind) => {
+    const text = String.fromCharCode(Math.random() * 128);
+    const x = ind * 20;
+    rainCtx.fillText(text, x, y);
+    if (y > 100 + Math.random() * 10000) ypos[ind] = 0;
+    else ypos[ind] = y + 20;
+  });
+}
+
+setInterval(matrix, 50);
 </script>
 </body>
 </html>

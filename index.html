@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeoBastiens.Space (full of cool websites and stuff)</title>
+<meta name="description" content="Leo's space in the www! Which is full of cool and intresting games, sites and social experiments!">
+<meta name="google-adsense-account" content="ca-pub-7205743471698816">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7205743471698816" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; background: #000; color: #fff; font-family: Geist, Arial, sans-serif; overflow-x: hidden; }
+#title { display: block; width: 100%; height: 180px; touch-action: pan-y; }
+h1 { position: absolute; left: -9999px; }
+.intro { text-align: center; color: #999; margin: -20px 16px 0; }
+main > h2 { font-size: 14px; font-weight: 400; color: #888; text-align: center; margin: 56px 0 8px; }
+#stage { --w: min(380px, 68vw); height: 400px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: pan-y; user-select: none; }
+#stage:active { cursor: grabbing; }
+#ring { position: relative; width: var(--w); height: calc(var(--w) * .6); transform-style: preserve-3d; }
+.game { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: #0a0a0a; border: 1px solid #333; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; font-size: 22px; }
+.game.front { border-color: #fff; box-shadow: 0 0 30px rgba(255,255,255,.25); }
+.game img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+#name { text-align: center; font-size: 18px; min-height: 1.4em; margin: 0 16px 16px; }
+.controls { display: flex; justify-content: center; gap: 12px; }
+button { font: inherit; padding: 10px 22px; background: #0a0a0a; color: #fff; border: 1px solid #333; border-radius: 999px; cursor: pointer; transition: border-color .2s; }
+button:hover, button:focus-visible { border-color: #fff; }
+.blogs { max-width: 600px; margin: auto; padding: 40px 20px 60px; font-family: Arial; }
+.blogs hr { border: 0; border-top: 1px solid #1f1f1f; margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>leobastiens.space</h1>
+  <canvas id="title" aria-hidden="true"></canvas>
+</header>
+
+<main>
+  <p class="intro">Hello world, I'm Leo and this is my space.</p>
+  <h2>Projects</h2>
+  <div id="stage" tabindex="0" aria-label="Project wheel. Drag it around or use the arrow keys.">
+    <div id="ring">
+      <a class="game" data-name="The Button" draggable="false" href="https://leobastiens.space/button"><img src="https://leobastiens.space/This%20site%20rea.gif" alt="the button"></a>
+      <a class="game" data-name="Leave a Note" draggable="false" href="https://leaveanote.xyz"><img src="https://leobastiens.space/images/note.png" alt="leave a note on the www"></a>
+      <a class="game" data-name="The Ladder" draggable="false" href="https://theladder.leobastiens.space/"><img src="https://leobastiens.space/images/ladder.png" alt="how far down will u reach"></a>
+      <a class="game" data-name="You Make the Site" draggable="false" href="https://youmakethesite.leobastiens.space/"><img src="https://leobastiens.space/images/7.png" alt="you make the site"></a>
+      <a class="game" data-name="Tap Car, Move Car" draggable="false" href="https://cargaem.leobastiens.space/"><img src="https://leobastiens.space/images/tap%20car%20move%20car.png" alt="tap car move car"></a>
+      <a class="game" data-name="Phone PIN" draggable="false" href="https://phonepin.leobastiens.space"><img src="https://leobastiens.space/images/phone.png" alt="many have tried, all have failed"></a>
+      <a class="game" data-name="Balls" draggable="false" href="https://balls.leobastiens.space"><img src="https://leobastiens.space/images/2_20261219_080548_0001.png" alt="balls"></a>
+      <a class="game" data-name="Pilingo" draggable="false" href="https://pilingo.leobastiens.space/"><img src="https://leobastiens.space/images/pi.png" alt="i baked u a pi"></a>
+      <a class="game" data-name="Bread Quiz" draggable="false" href="https://bread.leobastiens.space/"><img src="https://leobastiens.space/images/5.png" alt="bread quiz"></a>
+      <a class="game" data-name="Do Nothing" draggable="false" href="https://donothing.leobastiens.space/"><img src="https://leobastiens.space/images/6.png" alt="do nothing"></a>
+      <a class="game" data-name="Hypno Toad" draggable="false" href="https://hypno-drab.vercel.app/"><img src="https://leobastiens.space/download.gif" alt="hypno toad will hypnotise you"></a>
+      <a class="game" data-name="Mind Reading" draggable="false" href="mindreading.html"><img src="https://leobastiens.space/images/This%20site%20rea.png" alt="mind reading"></a>
+    </div>
+  </div>
+  <p id="name" aria-live="polite"></p>
+  <div class="controls">
+    <button type="button" id="spin">Spin the wheel</button>
+  </div>
+  <div class="blogs">
+    <p><a href="exscuse.html">Random Excuse Generator</a> &lt;-- IDK about this one, I don't think it deserves a full banner as it's not really my style but I'll still include it</p>
+    <p>more coming soon...</p>
+    <h2>My Blogs</h2>
+    <hr>
+    <h3>Adding ads to this site</h3>
+    <a href="adsense.html">Read more...</a>
+    <hr>
+    <h3>What I think are the coolest, nichest websites on the internet</h3>
+    <a href="websites.html">Read more...</a>
+    <hr>
+  </div>
+</main>
+<script>
+// for the 3d wheel ripped out of someone elses project and adapted to fit mine
+const stage = document.getElementById("stage"), ring = document.getElementById("ring");
+const cards = [...ring.children], label = document.getElementById("name");
+const N = cards.length, STEP = 360 / N;
+const TILT = 14, P = 1400;
+let lift = 0, angle = 0, target = 0, radius = 0, startX = null, startAngle = 0, dragged = false;
+function layout() {
+  radius = ring.offsetWidth / 2 / Math.tan(Math.PI / N) + 24;
+  const drop = radius * Math.sin(TILT * Math.PI / 180), depth = radius * Math.cos(TILT * Math.PI / 180);
+  const frontScale = P / (P + radius - depth), backScale = P / (P + radius + depth);
+  const half = ring.offsetHeight / 2;
+  const top = -(drop + half) * backScale, bottom = (drop + half) * frontScale;
+  lift = -(top + bottom) / 2;
+  stage.style.height = bottom - top + 40 + "px";
+}
+const snap = () => target = Math.round(target / STEP) * STEP;
+const turn = n => { snap(); target += n * STEP; };
+const frontIndex = () => ((Math.round(-angle / STEP) % N) + N) % N;
+function spinLoop() {
+  angle += (target - angle) * 0.07;
+  ring.style.transform = `translateY(${lift}px) translateZ(${-radius}px) rotateX(${-TILT}deg) rotateY(${angle}deg)`;
+  const f = frontIndex();
+  cards.forEach((c, i) => {
+    c.classList.toggle("front", i === f);
+    const facing = Math.cos((i * STEP + angle) * Math.PI / 180);
+    c.style.transform = `rotateY(${i * STEP}deg) translateZ(${radius}px)` + (facing < 0 ? " rotateY(180deg)" : "");
+    c.style.filter = `brightness(${0.65 + 0.35 * facing})`;
+  });
+  if (label.textContent !== cards[f].dataset.name) label.textContent = cards[f].dataset.name;
+  requestAnimationFrame(spinLoop);
+}
+stage.addEventListener("pointerdown", e => { startX = e.clientX; startAngle = angle; target = angle; dragged = false; });
+window.addEventListener("pointermove", e => {
+  if (startX === null) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 6) dragged = true;
+  if (dragged) target = startAngle + dx * 0.25;
+});
+function release() { if (startX !== null) { startX = null; snap(); } }
+window.addEventListener("pointerup", release);
+window.addEventListener("pointercancel", release);
+cards.forEach((c, i) => c.addEventListener("click", e => {
+  if (dragged) return e.preventDefault();
+  if (i !== frontIndex()) {
+    e.preventDefault();
+    const diff = ((-i * STEP - target) % 360 + 540) % 360 - 180;
+    target += diff;
+  }
+}));
+document.getElementById("prev").onclick = () => turn(1);
+document.getElementById("next").onclick = () => turn(-1);
+document.getElementById("spin").onclick = () => turn(-(N * 2 + Math.floor(Math.random() * N)));
+stage.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") turn(1);
+  if (e.key === "ArrowRight") turn(-1);
+  if (e.key === "Enter" && e.target === stage) location.href = cards[frontIndex()].href;
+});
+window.addEventListener("resize", layout);
+layout();
+spinLoop();
+// the super cool title also form someone else project and modified ot be a title
+const TEXT = "leobastiens.space";
+const canvas = document.getElementById("title");
+const ctx = canvas.getContext("2d");
+const off = document.createElement("canvas");
+const mouse = { x: -9999, y: -9999 };
+let dots = [], W = 0, H = 0, S = 2, dpr = 1;
+const SIZE = 2;
+function build() {
+  dpr = window.devicePixelRatio || 1;
+  W = canvas.clientWidth;
+  H = canvas.clientHeight;
+  canvas.width = off.width = Math.round(W * dpr);
+  canvas.height = off.height = Math.round(H * dpr);
+  S = Math.max(1, Math.round(SIZE * dpr));
+  const o = off.getContext("2d", { willReadFrequently: true });
+  o.font = "700 100px Geist, Arial";
+  const size = Math.min(130, 92 * W / o.measureText(TEXT).width);
+  o.setTransform(dpr, 0, 0, dpr, 0, 0);
+  o.font = `700 ${size}px Geist, Arial`;
+  o.textAlign = "center";
+  o.textBaseline = "middle";
+  o.fillStyle = "#fff";
+  o.fillText(TEXT, W / 2, H / 2);
+  const data = o.getImageData(0, 0, off.width, off.height).data;
+  dots = [];
+  for (let sy = 0; sy < off.height; sy += S)
+    for (let sx = 0; sx < off.width; sx += S) {
+      let filled = false;
+      for (let y = sy; y < sy + S && y < off.height && !filled; y++)
+        for (let x = sx; x < sx + S && x < off.width; x++)
+          if (data[(y * off.width + x) * 4 + 3] > 0) { filled = true; break; }
+      if (filled) {
+        const hx = sx / dpr, hy = sy / dpr;
+        dots.push({ sx, sy, hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
+      }
+    }
+}
+function frame() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(off, 0, 0);
+  const loose = [];
+  for (const d of dots) {
+    const dx = d.x - mouse.x, dy = d.y - mouse.y;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 60 && dist > 0) {
+      const push = (1 - dist / 60) * 8;
+      d.vx += dx / dist * push + Math.random() - 0.5;
+      d.vy += dy / dist * push + Math.random() - 0.5;
+    }
+    d.vx = (d.vx + (d.hx - d.x) * 0.06) * 0.84;
+    d.vy = (d.vy + (d.hy - d.y) * 0.06) * 0.84;
+    d.x += d.vx;
+    d.y += d.vy;
+    if (Math.abs(d.x - d.hx) > 0.7 || Math.abs(d.y - d.hy) > 0.7) loose.push(d);
+  }
+  // remove each loose bit I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER 
+  for (const d of loose) ctx.clearRect(d.sx, d.sy, S, S);
+  for (const d of loose)
+    ctx.drawImage(off, d.sx, d.sy, S, S, Math.round(d.x * dpr), Math.round(d.y * dpr), S, S);
+  requestAnimationFrame(frame);
+}
+function move(e) {
+  const r = canvas.getBoundingClientRect();
+  mouse.x = e.clientX - r.left;
+  mouse.y = e.clientY - r.top;
+}
+function away() { mouse.x = mouse.y = -9999; }
+canvas.addEventListener("pointermove", move);
+canvas.addEventListener("pointerdown", move);
+canvas.addEventListener("pointerleave", away);
+canvas.addEventListener("pointercancel", away);
+canvas.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") away(); });
+window.addEventListener("resize", () => { if (canvas.clientWidth !== W) build(); });
+document.fonts.load("700 100px Geist").catch(() => {}).then(() => { build(); frame(); });
+</script>
+</body>
+</html>

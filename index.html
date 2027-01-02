@@ -203,7 +203,9 @@ function frame() {
     d.vy = (d.vy + (d.hy - d.y) * 0.06) * 0.84;
     d.x += d.vx;
     d.y += d.vy;
-    //I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER
+    if (Math.abs(d.x - d.hx) > 0.7 || Math.abs(d.y - d.hy) > 0.7) loose.push(d);
+  }
+  //this bit was remade and edited by me to make it more clean
   for (const d of loose) ctx.clearRect(d.sx, d.sy, S, S);
   for (const d of loose)
     ctx.drawImage(off, d.sx, d.sy, S, S, Math.round(d.x * dpr), Math.round(d.y * dpr), S, S);

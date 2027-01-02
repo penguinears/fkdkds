@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+
+<!-- version 2 of my site whitch looks a lot more modern and present to the time -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -39,7 +41,7 @@ button:hover, button:focus-visible { border-color: #fff; }
 <main>
   <p class="intro">Hello world, I'm Leo and this is my space.</p>
   <h2>Projects</h2>
-  <div id="stage" tabindex="0" aria-label="Project wheel. Drag it around or use the arrow keys.">
+  <div id="stage" tabindex="0" aria-label="Project wheel. Drag it around to spin.">
     <div id="ring">
       <a class="game" data-name="The Button" draggable="false" href="https://leobastiens.space/button"><img src="https://leobastiens.space/This%20site%20rea.gif" alt="the button"></a>
       <a class="game" data-name="Leave a Note" draggable="false" href="https://leaveanote.xyz"><img src="https://leobastiens.space/images/note.png" alt="leave a note on the www"></a>
@@ -72,6 +74,7 @@ button:hover, button:focus-visible { border-color: #fff; }
     <hr>
   </div>
 </main>
+
 <script>
 // for the 3d wheel ripped out of someone elses project and adapted to fit mine
 const stage = document.getElementById("stage"), ring = document.getElementById("ring");
@@ -79,6 +82,7 @@ const cards = [...ring.children], label = document.getElementById("name");
 const N = cards.length, STEP = 360 / N;
 const TILT = 14, P = 1400;
 let lift = 0, angle = 0, target = 0, radius = 0, startX = null, startAngle = 0, dragged = false;
+
 function layout() {
   radius = ring.offsetWidth / 2 / Math.tan(Math.PI / N) + 24;
   const drop = radius * Math.sin(TILT * Math.PI / 180), depth = radius * Math.cos(TILT * Math.PI / 180);
@@ -89,8 +93,8 @@ function layout() {
   stage.style.height = bottom - top + 40 + "px";
 }
 const snap = () => target = Math.round(target / STEP) * STEP;
-const turn = n => { snap(); target += n * STEP; };
 const frontIndex = () => ((Math.round(-angle / STEP) % N) + N) % N;
+
 function spinLoop() {
   angle += (target - angle) * 0.07;
   ring.style.transform = `translateY(${lift}px) translateZ(${-radius}px) rotateX(${-TILT}deg) rotateY(${angle}deg)`;
@@ -104,6 +108,7 @@ function spinLoop() {
   if (label.textContent !== cards[f].dataset.name) label.textContent = cards[f].dataset.name;
   requestAnimationFrame(spinLoop);
 }
+
 stage.addEventListener("pointerdown", e => { startX = e.clientX; startAngle = angle; target = angle; dragged = false; });
 window.addEventListener("pointermove", e => {
   if (startX === null) return;
@@ -114,6 +119,7 @@ window.addEventListener("pointermove", e => {
 function release() { if (startX !== null) { startX = null; snap(); } }
 window.addEventListener("pointerup", release);
 window.addEventListener("pointercancel", release);
+
 cards.forEach((c, i) => c.addEventListener("click", e => {
   if (dragged) return e.preventDefault();
   if (i !== frontIndex()) {
@@ -122,17 +128,15 @@ cards.forEach((c, i) => c.addEventListener("click", e => {
     target += diff;
   }
 }));
-document.getElementById("prev").onclick = () => turn(1);
-document.getElementById("next").onclick = () => turn(-1);
-document.getElementById("spin").onclick = () => turn(-(N * 2 + Math.floor(Math.random() * N)));
+
+document.getElementById("spin").onclick = () => { snap(); target -= (N * 2 + Math.floor(Math.random() * N)) * STEP; };
 stage.addEventListener("keydown", e => {
-  if (e.key === "ArrowLeft") turn(1);
-  if (e.key === "ArrowRight") turn(-1);
   if (e.key === "Enter" && e.target === stage) location.href = cards[frontIndex()].href;
 });
 window.addEventListener("resize", layout);
 layout();
 spinLoop();
+
 // the super cool title also form someone else project and modified ot be a title
 const TEXT = "leobastiens.space";
 const canvas = document.getElementById("title");
@@ -141,6 +145,7 @@ const off = document.createElement("canvas");
 const mouse = { x: -9999, y: -9999 };
 let dots = [], W = 0, H = 0, S = 2, dpr = 1;
 const SIZE = 2;
+
 function build() {
   dpr = window.devicePixelRatio || 1;
   W = canvas.clientWidth;
@@ -148,6 +153,7 @@ function build() {
   canvas.width = off.width = Math.round(W * dpr);
   canvas.height = off.height = Math.round(H * dpr);
   S = Math.max(1, Math.round(SIZE * dpr));
+
   const o = off.getContext("2d", { willReadFrequently: true });
   o.font = "700 100px Geist, Arial";
   const size = Math.min(130, 92 * W / o.measureText(TEXT).width);
@@ -157,6 +163,7 @@ function build() {
   o.textBaseline = "middle";
   o.fillStyle = "#fff";
   o.fillText(TEXT, W / 2, H / 2);
+
   const data = o.getImageData(0, 0, off.width, off.height).data;
   dots = [];
   for (let sy = 0; sy < off.height; sy += S)
@@ -171,9 +178,11 @@ function build() {
       }
     }
 }
+
 function frame() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(off, 0, 0);
+
   const loose = [];
   for (const d of dots) {
     const dx = d.x - mouse.x, dy = d.y - mouse.y;
@@ -189,24 +198,27 @@ function frame() {
     d.y += d.vy;
     if (Math.abs(d.x - d.hx) > 0.7 || Math.abs(d.y - d.hy) > 0.7) loose.push(d);
   }
-  // remove each loose bit I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER 
+  // remove each loose bit I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER
   for (const d of loose) ctx.clearRect(d.sx, d.sy, S, S);
   for (const d of loose)
     ctx.drawImage(off, d.sx, d.sy, S, S, Math.round(d.x * dpr), Math.round(d.y * dpr), S, S);
   requestAnimationFrame(frame);
 }
+
 function move(e) {
   const r = canvas.getBoundingClientRect();
   mouse.x = e.clientX - r.left;
   mouse.y = e.clientY - r.top;
 }
 function away() { mouse.x = mouse.y = -9999; }
+
 canvas.addEventListener("pointermove", move);
 canvas.addEventListener("pointerdown", move);
 canvas.addEventListener("pointerleave", away);
 canvas.addEventListener("pointercancel", away);
 canvas.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") away(); });
 window.addEventListener("resize", () => { if (canvas.clientWidth !== W) build(); });
+
 document.fonts.load("700 100px Geist").catch(() => {}).then(() => { build(); frame(); });
 </script>
 </body>

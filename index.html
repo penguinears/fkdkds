@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 
 <!-- version 2 of my site whitch looks a lot more modern and present to the time -->
+<!-- code is borrowed and tweaked from other projects i will admit to it-->
+<!-- but i feel like now if you told me to remake the features froms cratch i could recreate them with no aid-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -19,8 +21,8 @@ h1 { position: absolute; left: -9999px; }
 main > h2 { font-size: 14px; font-weight: 400; color: #888; text-align: center; margin: 56px 0 8px; }
 #stage { --w: min(380px, 68vw); height: 400px; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: pan-y; user-select: none; }
 #stage:active { cursor: grabbing; }
-#ring { position: relative; width: var(--w); height: calc(var(--w) * .6); transform-style: preserve-3d; }
-.game { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: #0a0a0a; border: 1px solid #333; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; font-size: 22px; }
+#ring { position: relative; width: var(--w); height: calc(var(--w) * .6); transform-style: preserve-3d; pointer-events: none; }
+.game { pointer-events: auto; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; background: #0a0a0a; border: 1px solid #333; border-radius: 14px; overflow: hidden; color: #fff; text-decoration: none; font-size: 22px; }
 .game.front { border-color: #fff; box-shadow: 0 0 30px rgba(255,255,255,.25); }
 .game img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 #name { text-align: center; font-size: 18px; min-height: 1.4em; margin: 0 16px 16px; }
@@ -129,6 +131,11 @@ cards.forEach((c, i) => c.addEventListener("click", e => {
   }
 }));
 
+stage.addEventListener("click", e => {
+  if (dragged || e.target.closest(".game")) return;
+  const card = cards[frontIndex()], r = card.getBoundingClientRect();
+  if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) location.href = card.href;
+});
 document.getElementById("spin").onclick = () => { snap(); target -= (N * 2 + Math.floor(Math.random() * N)) * STEP; };
 stage.addEventListener("keydown", e => {
   if (e.key === "Enter" && e.target === stage) location.href = cards[frontIndex()].href;
@@ -196,9 +203,7 @@ function frame() {
     d.vy = (d.vy + (d.hy - d.y) * 0.06) * 0.84;
     d.x += d.vx;
     d.y += d.vy;
-    if (Math.abs(d.x - d.hx) > 0.7 || Math.abs(d.y - d.hy) > 0.7) loose.push(d);
-  }
-  // remove each loose bit I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER
+    //I ADDED THIS FORM HISS I EDITED IT TO MAKE IT MORE EFFECTIVE BECOUSE I AM PRO CODER
   for (const d of loose) ctx.clearRect(d.sx, d.sy, S, S);
   for (const d of loose)
     ctx.drawImage(off, d.sx, d.sy, S, S, Math.round(d.x * dpr), Math.round(d.y * dpr), S, S);
